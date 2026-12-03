@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="de" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michael Lehmann · Enterprise-Vertrieb und KI</title>
+<meta name="description" content="Michael Lehmann verbindet 13 Jahre Enterprise-Vertrieb bei Dell Technologies mit KI. Er bringt KI in Prozesse, die repetitiv und ineffizient sind, am liebsten in Angebot und Vertrieb. KI-Manager (IHK).">
+<meta name="author" content="Michael Lehmann">
+<meta name="theme-color" content="#161513">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Michael Lehmann · Enterprise-Vertrieb und KI">
+<meta property="og:description" content="Ich bringe KI in Prozesse, die repetitiv und ineffizient sind, und nehme die Menschen dabei mit. 13 Jahre Enterprise-Vertrieb bei Dell, KI-Manager (IHK). Zwei Fälle: Mail-Agent als LEEON-Abschlussprojekt und Bid Desk Agent als IHK-Abschlussprojekt.">
+<meta property="og:url" content="https://mile1982.github.io/">
+<meta property="og:image" content="https://mile1982.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.className = d.className.replace('no-js', 'js');
+    var t = null;
+    try { t = localStorage.getItem('ml-theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    /* Sicherheitsnetz: Läuft das Hauptskript nicht, wird alles sichtbar. */
+    setTimeout(function () { if (!window.__mlReady) d.classList.remove('js'); }, 3500);
+  })();
+</script>
+<style>
+  @font-face { font-family: Kanit; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/kanit-400.woff2) format("woff2"); }
+  @font-face { font-family: Kanit; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/kanit-600.woff2) format("woff2"); }
+
+  /* Warme dunkle Grundtöne wie Papier im Halbdunkel, Gelb aus dem Lebenslauf nur als Akzent */
+  :root {
+    --bg-deep: #12110f;
+    --bg: #161513;
+    --surface: #1c1a18;
+    --raised: #262421;
+    --raised-2: #2e2b28;
+    --line: rgba(239, 233, 222, .08);
+    --line-2: rgba(239, 233, 222, .14);
+    --text: #efe9de;
+    --text-2: #aaa398;
+    --text-3: #8a847a;
+    --accent: #F4B400;
+    --accent-hover: #ffc21f;
+    --on-accent: #161513;
+    --ok: #4cc38a;
+
+    --nav-h: 64px;
+    --gutter: clamp(16px, 4vw, 32px);
+    --wrap: 1200px;
+    --sbw: 0px;
+    --tl-pad: 40px;
+    --display: Kanit, Bahnschrift, "Segoe UI", system-ui, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: Consolas, "SF Mono", Menlo, "Courier New", monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg-deep: #efe9df;
+    --bg: #f7f4ee;
+    --surface: #fdfbf7;
+    --raised: #efe9df;
+    --raised-2: #e7e0d4;
+    --line: rgba(31, 27, 22, .08);
+    --line-2: rgba(31, 27, 22, .14);
+    --text: #1f1b16;
+    --text-2: #5e554a;
+    --text-3: #7b7266;
+    --ok: #16a34a;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 16px/26px var(--body);
+    overflow-x: hidden; overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  p { margin: 0; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .skip { position: fixed; left: 12px; top: -64px; z-index: 200; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Der gelbe Schrägbalken aus dem Lebenslauf */
+  .slash { display: inline-block; flex: none; background: var(--accent); transform: skewX(-20deg); }
+
+  /* ================= Navigation ================= */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--nav-h); background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .18s var(--ease); }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { height: 100%; display: flex; align-items: center; gap: 12px; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font: 600 17px/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .logo .slash { width: 6px; height: 20px; }
+  .nav nav { margin-left: auto; }
+  .menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menu a { position: relative; display: block; padding: 8px 12px; font: 400 15px/20px var(--display); color: var(--text-2); text-decoration: none; transition: color .15s var(--ease); }
+  .menu a::before { content: ""; position: absolute; left: 2px; top: 12px; width: 3px; height: 12px; background: var(--accent); transform: skewX(-20deg); opacity: 0; transition: opacity .15s var(--ease); }
+  .menu a:hover, .menu a.active { color: var(--text); }
+  .menu a.active::before { opacity: 1; }
+  .icon-btn { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; transition: background-color .15s var(--ease); }
+  .icon-btn:hover { background: var(--raised); }
+  .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  :root[data-theme="dark"] .i-moon, :root[data-theme="light"] .i-sun { display: none; }
+  .burger { display: none; }
+  .burger span { position: relative; display: block; width: 16px; height: 12px; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; top: 5px; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .2s var(--ease); }
+  .burger span::before { transform: translateY(-3px); }
+  .burger span::after { transform: translateY(3px); }
+  .menu-open .burger span::before { transform: rotate(45deg); }
+  .menu-open .burger span::after { transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; inset: var(--nav-h) 0 0; z-index: 55; padding: 24px var(--gutter) 32px; background: var(--bg);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s .2s;
+  }
+  .menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s; }
+  .mobile-menu ol { list-style: none; margin: 0; padding: 0; }
+  .mobile-menu li + li { border-top: 1px solid var(--line); }
+  .mobile-menu a { display: flex; align-items: center; gap: 12px; height: 56px; font: 400 24px/1 var(--display); text-decoration: none; }
+  .mobile-menu a::before { content: ""; width: 4px; height: 18px; background: var(--accent); transform: skewX(-20deg); opacity: 0; }
+  .mobile-menu a.active::before { opacity: 1; }
+  .mm-foot { margin-top: 24px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+  /* ================= Buttons ================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px;
+    border-radius: 10px; border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap;
+    font: 400 16px/1 var(--display);
+    transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease);
+  }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--raised); border-color: var(--line); color: var(--text); }
+  .btn-secondary:hover { background: var(--raised-2); border-color: var(--line-2); }
+  .btn-sm { height: 36px; padding: 0 16px; border-radius: 8px; font-size: 15px; }
+
+  /* ================= Hero ================= */
+  /* Hero etwas niedriger als der Bildschirm, damit die Faktenleiste im ersten Blick angeschnitten sichtbar ist */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 120px); min-height: calc(100svh - 120px); padding-top: var(--nav-h); }
+  .hero-text { align-self: center; padding: 32px 48px 32px max(var(--gutter), calc((100vw - var(--sbw) - var(--wrap)) / 2)); }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text-2); }
+  .status i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--ok); }
+  .name { margin: 24px 0 0; font: 600 clamp(56px, 6.6vw, 104px)/1 var(--display); letter-spacing: -.03em; }
+  .name .slash { width: .14em; height: .68em; margin-right: .2em; }
+  .role { margin-top: 24px; max-width: 22em; font: 400 clamp(20px, 1.7vw, 24px)/1.4 var(--display); }
+  .role b { font-weight: 600; }
+  .intro { margin-top: 16px; max-width: 34em; font-size: 17px; line-height: 28px; color: var(--text-2); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .hero-photo { position: relative; min-height: 100%; }
+  .photo-edge, .photo-frame { position: absolute; inset: 0; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  .photo-edge { background: var(--accent); transform: translateX(-12px); }
+  /* Punktraster-Porträt: helle Punkte brauchen dunklen Grund, auch im hellen Modus */
+  .photo-frame { overflow: hidden; background: #161513; }
+  .photo-frame img { width: 100%; height: 100%; }
+  .photo-frame img { object-fit: cover; object-position: 50% 24%; }
+  .photo-shade { position: absolute; inset: 0; pointer-events: none; }
+  :root[data-theme="dark"] .photo-shade { background: linear-gradient(to top, var(--bg) 0%, rgba(22, 21, 19, 0) 24%); }
+
+  /* Einstieg: einmal kurz einblenden */
+  .js [data-enter] { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); transition-delay: calc(var(--i, 0) * 60ms + 80ms); }
+  .js .hero-photo { opacity: 0; transition: opacity .6s var(--ease); }
+  .js.ready [data-enter] { opacity: 1; transform: none; }
+  .js.ready .hero-photo { opacity: 1; }
+
+  /* ================= Fakten ================= */
+  .facts { border-top: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fact { padding: 32px 24px; border-left: 1px solid var(--line); }
+  .fact:first-child { padding-left: 0; border-left: 0; }
+  .fact .lbl { font-size: 14px; line-height: 20px; color: var(--text-3); }
+  .fact .val { margin-top: 8px; font: 400 28px/36px var(--display); font-variant-numeric: tabular-nums; }
+  .fact .note { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-2); max-width: 18em; }
+
+  /* ================= Abschnitte ================= */
+  .section { padding: clamp(48px, 5vw, 64px) 0; border-top: 1px solid var(--line); }
+  .sec-head { max-width: 720px; margin-bottom: 40px; }
+  .label { font-size: 14px; line-height: 20px; color: var(--text-3); }
+  h2 { margin: 8px 0 0; font: 400 clamp(32px, 4.2vw, 52px)/1.1 var(--display); letter-spacing: -.02em; }
+  .lead { margin-top: 16px; max-width: 36em; font-size: 18px; line-height: 28px; color: var(--text-2); }
+  h3 { margin: 0; font: 400 20px/28px var(--display); }
+  ul.ticks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  ul.ticks li { position: relative; padding-left: 20px; color: var(--text-2); }
+  ul.ticks li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+
+  /* Dezentes Einblenden beim Scrollen */
+  .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ================= Fälle ================= */
+  .card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); overflow: hidden; }
+  .case + .case { margin-top: 24px; }
+  .case .p-body { padding: 32px; }
+  .case h3 { font-size: 26px; line-height: 34px; }
+  .rows { margin: 20px 0 0; }
+  .rows div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rows dt { font-size: 14px; line-height: 26px; color: var(--text-3); }
+  .rows dd { margin: 0; color: var(--text-2); }
+  .case-note { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+  /* Schema-Grafik: bleibt in beiden Modi dunkel, wie ein Bildschirm */
+  .diagram { display: flex; flex-direction: column; margin: 8px; border-radius: 8px; overflow: hidden; background: #12110f; border: 1px solid rgba(239, 233, 222, .08); color: #efe9de; font: 13px/20px var(--mono); }
+  .diagram .cap { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid rgba(239, 233, 222, .08); font-size: 12px; line-height: 16px; color: #8a847a; }
+  .d-flow { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 28px 16px; }
+  .d-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .d-box { padding: 6px 9px; border: 1px solid rgba(239, 233, 222, .16); border-radius: 6px; color: #aaa398; text-align: center; }
+  .d-box.key { border-color: #F4B400; color: #efe9de; }
+  .d-box.human { border-style: dashed; border-color: rgba(239, 233, 222, .4); color: #efe9de; }
+  .d-arrow { position: relative; width: 1px; height: 20px; background: rgba(239, 233, 222, .28); }
+  .d-arrow::after { content: ""; position: absolute; left: -4px; bottom: -1px; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; border-top: 6px solid rgba(239, 233, 222, .5); }
+  .d-note { padding: 0 16px 16px; font-size: 12px; line-height: 16px; color: #8a847a; text-align: center; }
+
+
+  /* ================= Ansatz ================= */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .step { padding-top: 24px; border-top: 1px solid var(--line-2); }
+  .step .no { display: block; font: 400 13px/20px var(--mono); color: var(--text-3); }
+  .step h3 { margin-top: 8px; }
+  .step p { margin-top: 8px; color: var(--text-2); }
+  .step .ex { margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--accent); font-size: 15px; line-height: 24px; color: var(--text); }
+
+  /* ================= Stärken ================= */
+  .strengths { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .strength { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .strength h3 { font-size: 24px; line-height: 32px; }
+  .strength p { max-width: 36em; color: var(--text-2); }
+  .strength .cs-tag { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+  /* ================= Werdegang ================= */
+  .career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 64px; align-items: start; }
+  .tl { position: relative; padding-left: var(--tl-pad); }
+  .tl-rail { position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
+  .tl-rail i { position: absolute; inset: 0; background: var(--text-3); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .no-js .tl-rail i { transform: none; }
+  .tl-list { list-style: none; margin: 0; padding: 0; }
+  .tl-item { position: relative; max-width: 680px; padding-bottom: 40px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: calc(-1 * var(--tl-pad)); top: 6px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--text-3); transition: background-color .3s var(--ease);
+  }
+  .tl-item.lit::before { background: var(--text-3); }
+  .tl-item.now::before { left: calc(2px - var(--tl-pad)); top: 2px; width: 5px; height: 18px; border: 0; border-radius: 0; background: var(--accent); transform: skewX(-20deg); }
+  .when { font: 400 13px/20px var(--mono); color: var(--text-3); }
+  .tl-item h3 { margin-top: 4px; font-size: 24px; line-height: 32px; }
+  .org { margin-top: 4px; font-size: 15px; line-height: 24px; color: var(--text-2); }
+  .tl-item .txt { margin-top: 12px; color: var(--text-2); }
+  .earlier { list-style: none; margin: 12px 0 0; padding: 0; }
+  .earlier li { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--text-2); }
+  .earlier .when { line-height: 26px; }
+
+  .edu { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .edu h3 { font: 400 14px/20px var(--body); color: var(--text-3); }
+  .edu h3 + ul { margin-top: 8px; }
+  .edu ul + h3 { margin-top: 24px; }
+  .edu ul { list-style: none; margin: 0; padding: 0; }
+  .edu li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .edu li:first-child { padding-top: 0; border-top: 0; }
+  .edu li b { display: block; font: 400 16px/24px var(--display); }
+  .edu li span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-2); }
+
+  /* ================= Privat ================= */
+  .private { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .pv-card { overflow: hidden; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .pv-body { align-self: center; }
+  /* Freigestellte Fotos mit weißem Umriss */
+  .pv-photo { height: 280px; margin-left: 16px; padding-top: 24px; padding-bottom: 20px; display: flex; justify-content: center; align-items: flex-end; }
+  .pv-photo.flush { padding-bottom: 0; }
+  .pv-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .22)); }
+  .pv-body { padding: 24px 24px 24px 16px; }
+  .pv-body h3 { margin-top: 4px; font-size: 24px; line-height: 32px; }
+  .pv-body p:not(.label) { margin-top: 12px; color: var(--text-2); }
+
+  /* ================= Kontakt ================= */
+  .contact-panel { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; padding: 48px; border-radius: 20px; }
+  .contact-panel h2 { font-size: clamp(36px, 4.6vw, 60px); }
+  .contact-side { align-self: end; }
+  .contact-list { list-style: none; margin: 24px 0 0; padding: 0; }
+  .contact-list li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .contact-list .k { font-size: 14px; color: var(--text-3); }
+  .contact-list a { justify-self: start; text-decoration: none; overflow-wrap: anywhere; border-bottom: 1px solid var(--line-2); transition: border-color .15s var(--ease); }
+  .contact-list a:hover { border-bottom-color: var(--text-2); }
+  .contact-note { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+  .footer { padding: 24px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--text-3); }
+  .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+  .footer a { text-decoration: none; transition: color .15s var(--ease); }
+  .footer a:hover { color: var(--text); }
+
+  /* ================= Responsiv ================= */
+  @media (max-width: 1100px) {
+    .menu a { padding: 8px 10px; }
+  }
+  @media (max-width: 1020px) {
+    .menu, .nav-contact { display: none; }
+    .burger { display: grid; }
+    .theme-btn { margin-left: auto; }
+    .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .career { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+    .case { grid-template-columns: minmax(0, 1fr); }
+    .case .p-body { padding: 24px 24px 16px; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-photo { order: -1; min-height: 0; height: clamp(220px, 34svh, 340px); }
+    .photo-edge { display: none; }
+    .photo-frame { clip-path: none; }
+    .photo-frame img { object-position: 50% 22%; }
+    :root[data-theme="dark"] .photo-shade { background: linear-gradient(to top, var(--bg) 0%, rgba(22, 21, 19, 0) 40%); }
+    .hero-text { position: relative; z-index: 2; margin-top: 24px; padding: 0 var(--gutter) 56px; }
+    :root[data-theme="dark"] .hero-text { margin-top: -40px; }
+    .name { margin-top: 16px; font-size: clamp(44px, 12vw, 80px); }
+    .role { margin-top: 16px; }
+    .cta { margin-top: 24px; }
+    .strength { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .private { grid-template-columns: minmax(0, 1fr); }
+    .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 24px; }
+  }
+  @media (max-width: 600px) {
+    :root { --tl-pad: 28px; }
+    .fact { padding: 24px 16px; }
+    .fact .val { font-size: 22px; line-height: 28px; }
+    .steps { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .cta .btn { flex: 1 1 auto; }
+    .contact-side .btn { width: 100%; }
+    .lead { font-size: 17px; }
+    .rows div, .earlier li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .case h3 { font-size: 22px; line-height: 30px; }
+    .pv-card { grid-template-columns: minmax(0, 1fr); }
+    .pv-photo { height: 260px; margin-left: 0; }
+    .pv-body { padding: 16px 24px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .js [data-reveal], .js [data-enter] { opacity: 1; transform: none; }
+    .js .hero-photo { opacity: 1; }
+  }
+  @media print {
+    .nav, .mobile-menu { display: none !important; }
+    .js [data-reveal], .js [data-enter], .js .hero-photo { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#faelle">Zum Inhalt springen</a>
+
+<!-- ================= Navigation ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Michael Lehmann, nach oben"><span class="slash" aria-hidden="true"></span>Michael Lehmann</a>
+    <nav aria-label="Hauptmenü">
+      <ul class="menu">
+        <li><a href="#faelle">Fälle</a></li>
+        <li><a href="#ansatz">Ansatz</a></li>
+        <li><a href="#staerken">Stärken</a></li>
+        <li><a href="#werdegang">Werdegang</a></li>
+        <li><a href="#privat">Privat</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-secondary btn-sm nav-contact" href="#kontakt">Kontakt</a>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Hellen Modus einschalten">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <ol>
+    <li><a href="#faelle">Fälle</a></li>
+    <li><a href="#ansatz">Ansatz</a></li>
+    <li><a href="#staerken">Stärken</a></li>
+    <li><a href="#werdegang">Werdegang</a></li>
+    <li><a href="#privat">Privat</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ol>
+  <p class="mm-foot">Halle (Saale) · offen für Remote</p>
+</div>
+
+<main>
+<!-- ================= Hero ================= -->
+<section class="hero" id="top" aria-label="Einleitung">
+  <div class="hero-text">
+    <p class="status" data-enter style="--i:0"><i aria-hidden="true"></i>Offen für Rollen in KI-Einführung und KI-Vertrieb, in Halle, Leipzig oder remote</p>
+    <h1 class="name" data-enter style="--i:1"><span class="slash" aria-hidden="true"></span>Michael<br>Lehmann</h1>
+    <p class="role" data-enter style="--i:2"><b>Enterprise-Vertrieb und KI:</b> Ich bringe KI in Prozesse, die repetitiv und ineffizient sind. Am besten kenne ich die im Vertrieb.</p>
+    <p class="intro" data-enter style="--i:3">Bei Dell habe ich 13 Jahre Konzernkunden betreut, globale Ausschreibungen und Preisfreigaben eingeschlossen. Ab 2024 habe ich dort Sprachmodelle an verstreute Datenquellen angebunden und Kollegen in Workshops an KI herangeführt. Dafür wurde ich 2025 als AI Ambassador ausgezeichnet. 2026 kam der Abschluss KI-Manager (IHK) dazu.</p>
+    <div class="cta" data-enter style="--i:4">
+      <a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a class="btn btn-secondary" href="#faelle">Fälle ansehen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="photo-edge" aria-hidden="true"></div>
+    <div class="photo-frame">
+      <img src="assets/portraet-raster.svg" alt="Porträt von Michael Lehmann als Punktraster" width="1600" height="1600" fetchpriority="high">
+      <div class="photo-shade"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Fakten ================= -->
+<section class="facts" aria-label="Fakten">
+  <div class="wrap">
+    <div class="fact"><p class="lbl">Im Vertrieb</p><p class="val">seit 2008</p><p class="note">davon 13 Jahre bei Dell Technologies im Konzerngeschäft</p></div>
+    <div class="fact"><p class="lbl">Betreutes Kundengeschäft</p><p class="val">10+ Mio. USD</p><p class="note">Fortune-500-Konzerne mit Hauptsitz in Deutschland, Umsätze im zweistelligen Millionenbereich</p></div>
+    <div class="fact"><p class="lbl">Auszeichnung</p><p class="val">AI Ambassador</p><p class="note">Game Changer Award „Innovation“, Dell 2025, für KI-Workshops und Einsatz über die eigene Rolle hinaus</p></div>
+    <div class="fact"><p class="lbl">Weiterbildung KI 2026</p><p class="val">3 Zertifikate</p><p class="note">KI-Manager (IHK), dazu Programmieren mit KI und Automatisierung mit KI bei LEEON</p></div>
+  </div>
+</section>
+
+<!-- ================= Fälle ================= -->
+<section class="section" id="faelle">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="label">Fälle</p>
+      <h2>Wo ich KI schon eingesetzt habe</h2>
+      <p class="lead">Zwei Fälle aus meinen Weiterbildungen: ein KI-Agent, den ich jeden Tag nutze, und ein Konzept für große Ausschreibungen.</p>
+    </header>
+
+    <article class="card case" data-reveal>
+      <div class="p-body">
+        <p class="tags">Fall 1 · LEEON-Abschlussprojekt · im Alltag seit 11/2026</p>
+        <h3>Drei Postfächer, ein Überblick</h3>
+        <dl class="rows">
+          <div><dt>Ausgangslage</dt><dd>Meine Mails trenne ich nach Themen auf drei Postfächer: privat, Finanzen und Technik. Dringendes ging zwischen Newslettern und Benachrichtigungen unter.</dd></div>
+          <div><dt>Was ich gemacht habe</dt><dd>Mit Make habe ich einen KI-Agenten gebaut. Er sortiert neue Mails alle fünf Minuten, schickt um 8 und 17 Uhr ein Briefing per Telegram und schreibt Antwortentwürfe auf Zuruf. Gesendet wird erst nach meiner Freigabe.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Alle drei Postfächer sind im Blick, keine dringende Mail geht mehr unter. Der Gewinn ist weniger Zeit als Ordnung: Verwalten und Antworten laufen an einer Stelle zusammen.</dd></div>
+        </dl>
+      </div>
+      <div class="diagram" role="img" aria-label="Schema: Drei Postfächer, eine KI sortiert alle fünf Minuten, Briefing zweimal täglich und Sofort-Hinweis bei Dringendem, Antworten gehen erst nach Freigabe raus">
+        <div class="cap"><span>Schema</span><span>Mail-Agent</span></div>
+        <div class="d-flow">
+          <div class="d-row"><span class="d-box">Privat</span><span class="d-box">Finanzen</span><span class="d-box">Technik</span></div>
+          <span class="d-arrow"></span>
+          <span class="d-box key">KI sortiert alle 5 Minuten</span>
+          <span class="d-arrow"></span>
+          <div class="d-row"><span class="d-box">Briefing um 8 und 17 Uhr</span><span class="d-box">Sofort-Hinweis bei Dringendem</span></div>
+          <span class="d-arrow"></span>
+          <span class="d-box human">Ich gebe jede Antwort frei</span>
+        </div>
+        <p class="d-note">Gebaut mit Make: 9 Szenarien, gemeinsame Datenablage</p>
+      </div>
+    </article>
+
+    <article class="card case" data-reveal>
+      <div class="p-body">
+        <p class="tags">Fall 2 · IHK-Abschlussprojekt · Konzept 2026</p>
+        <h3>Bid Desk Agent: Ausschreibungen vollständig verstehen</h3>
+        <dl class="rows">
+          <div><dt>Ausgangslage</dt><dd>Globale Ausschreibungen umfassen 60 bis 150 Seiten. Ein übersehenes Kabel kann in einem Vertrag über 25&nbsp;Mio.&nbsp;USD rund 1&nbsp;Mio.&nbsp;USD kosten.</dd></div>
+          <div><dt>Konzept</dt><dd>Fünf Fachagenten prüfen die Unterlagen parallel, ein Orchestrator erstellt eine Abweichungsliste, ein Mensch gibt frei.</dd></div>
+          <div><dt>Ziel</dt><dd>Eskalationen von 60 auf 25&nbsp;%, Sichtung von 3 auf 1,5 Stunden je Ausschreibung.</dd></div>
+        </dl>
+        <p class="case-note">Konzept, noch nicht erprobt. Die Werte sind Erfahrungswerte und Annahmen.</p>
+      </div>
+      <div class="diagram" role="img" aria-label="Schema: Eine Ausschreibung wird von fünf Fachagenten geprüft, ein Orchestrator erstellt die Abweichungsliste, ein Mensch bewertet und gibt frei">
+        <div class="cap"><span>Bid Desk Agent</span><span>gelb: Pilot</span></div>
+        <div class="d-flow">
+          <span class="d-box">Ausschreibung, 60 bis 150 Seiten</span>
+          <span class="d-arrow"></span>
+          <div class="d-row"><span class="d-box">Technik</span><span class="d-box key">Kaufmännisch</span><span class="d-box">Vertrag</span><span class="d-box">Service</span><span class="d-box">Compliance</span></div>
+          <span class="d-arrow"></span>
+          <span class="d-box key">Orchestrator: Abweichungsliste</span>
+          <span class="d-arrow"></span>
+          <span class="d-box human">Mensch bewertet und gibt frei</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= Ansatz ================= -->
+<section class="section" id="ansatz">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="label">Ansatz</p>
+      <h2>So bringe ich KI in den Arbeitsalltag</h2>
+      <p class="lead">KI-Projekte scheitern selten an der Technik. Meist fehlen ein klares Ziel oder die Akzeptanz im Team. Deshalb arbeite ich in vier Schritten, jeder mit einem festen Grundsatz.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step" data-reveal><span class="no">Schritt 1</span><h3>Verstehen</h3><p>Erst der Prozess, dann das Tool. Wo wiederholt sich Arbeit, wo werden Daten von Hand übertragen, wer arbeitet damit?</p><p class="ex">Grundsatz: Erst zuhören, dann bauen.</p></li>
+      <li class="step" data-reveal style="--d:.06s"><span class="no">Schritt 2</span><h3>Bewerten</h3><p>Jeder Use Case bekommt einen ehrlichen Check: Nutzen, Datenlage, Aufwand und Risiko, inklusive EU AI Act.</p><p class="ex">Grundsatz: Lieber ein Anwendungsfall, der trägt, als zehn auf dem Papier.</p></li>
+      <li class="step" data-reveal style="--d:.12s"><span class="no">Schritt 3</span><h3>Pilot starten</h3><p>Klein anfangen und messbar machen. Vorher festgelegte KPIs zeigen, ob sich die Lösung rechnet.</p><p class="ex">Grundsatz: Vorher festlegen, wann ich aufhöre.</p></li>
+      <li class="step" data-reveal style="--d:.18s"><span class="no">Schritt 4</span><h3>Ausrollen</h3><p>Eine Lösung wirkt erst, wenn Menschen sie gern nutzen. Schulung und Begleitung gehören deshalb dazu.</p><p class="ex">Grundsatz: Die KI bereitet vor, der Mensch entscheidet.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= Stärken ================= -->
+<section class="section" id="staerken">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="label">Stärken</p>
+      <h2>Wie ich arbeite</h2>
+      <p class="lead">Drei Stärken aus dem Vertrieb, die auch bei der Einführung von KI tragen, jede mit einem Beispiel aus meinem Berufsalltag.</p>
+    </header>
+
+    <ul class="strengths" data-reveal>
+      <li class="strength">
+        <div>
+          <h3>Ich übersetze zwischen Technik und Fachbereich</h3>
+          <p class="cs-tag">Gallup Top 5: Harmoniestreben</p>
+        </div>
+        <p>Bei Dell habe ich Teams aus Technik, Pricing und Abwicklung zusammengeführt. Ich erkläre Lösungen so, dass Fachbereich, IT und Einkauf dasselbe verstehen.</p>
+      </li>
+      <li class="strength">
+        <div>
+          <h3>Ich frage nach, was hinter einem Einwand steckt</h3>
+          <p class="cs-tag">Gallup Top 5: Einfühlungsvermögen</p>
+        </div>
+        <p>Oft ist es eine Sorge. Bei KI meist die Frage, was aus der eigenen Arbeit wird. Darauf gehe ich ein, bevor ich über Funktionen spreche.</p>
+      </li>
+      <li class="strength">
+        <div>
+          <h3>Ich gebe Wissen weiter</h3>
+          <p class="cs-tag">Gallup Top 5: Entwicklung, Einzelwahrnehmung</p>
+        </div>
+        <p>Kollegen habe ich bei Dell in kleinen Workshops an KI herangeführt, neue Teammitglieder zu Prozessen, Salesforce und Vertriebsstrategie gecoacht. Mit der Mitarbeitergruppe GenNext habe ich Schulklassen für IT-Berufe begeistert.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Werdegang ================= -->
+<section class="section" id="werdegang">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="label">Werdegang</p>
+      <h2>Vertrieb seit 2008, KI seit 2024</h2>
+      <p class="lead">Seit 2008 im Vertrieb, davon 13 Jahre bei Dell. Ich habe immer Lösungen verkauft und dafür gesorgt, dass sie beim Kunden funktionieren.</p>
+    </header>
+
+    <div class="career">
+      <div class="tl" id="timeline">
+        <div class="tl-rail" aria-hidden="true"><i></i></div>
+        <ol class="tl-list">
+          <li class="tl-item now" data-reveal>
+            <p class="when">03/2026 bis heute</p>
+            <h3>Neuausrichtung auf KI</h3>
+            <p class="org">Weiterbildung und eigene Projekte</p>
+            <ul class="ticks">
+              <li>IHK-Weiterbildung zum KI-Manager: KI-Strategie mit KPIs, KI-Agenten, Change Management, EU AI Act. Abschlussprojekt Bid Desk Agent (Fall 2)</li>
+              <li>Eigene Automatisierungen mit Make und Claude Code umgesetzt, darunter der Mail-Agent als Abschlussprojekt bei LEEON (Fall 1)</li>
+            </ul>
+          </li>
+          <li class="tl-item" data-reveal>
+            <p class="when">02/2017 bis 02/2026</p>
+            <h3>Inside Sales Account Manager Enterprise</h3>
+            <p class="org">Dell Technologies, Halle (Saale)</p>
+            <p class="txt">IT-Infrastrukturgeschäft mit Fortune-500-Konzernen mit Hauptsitz in Deutschland, u. a. Automotive.</p>
+            <ul class="ticks">
+              <li>Globale Ausschreibungen mit P&amp;L, Profit- und Pricing-Strategie, abgewickelt mit funktionsübergreifenden Teams</li>
+              <li>Ab 2024 Sprachmodelle an Datenquellen angebunden und Kollegen in Workshops an KI herangeführt, dafür 2025 als AI Ambassador ausgezeichnet</li>
+              <li>Positionierung von Dell AI Factory und Dell Financial Services beim Kunden</li>
+            </ul>
+          </li>
+          <li class="tl-item" data-reveal>
+            <p class="when">2008 bis 2017</p>
+            <h3>Davor</h3>
+            <ul class="earlier">
+              <li><span class="when">02/2016 bis 01/2017</span><span>Inside Sales Account Manager OEM Solutions, Dell Technologies</span></li>
+              <li><span class="when">02/2013 bis 01/2016</span><span>Inside Sales Representative Global Customers, Dell Technologies</span></li>
+              <li><span class="when">03/2011 bis 02/2013</span><span>Key Account Manager, Simon Hegele, Projekte für Siemens Healthcare</span></li>
+              <li><span class="when">06/2008 bis 01/2011</span><span>Sales Assistant, Domo Chemicals, Leuna</span></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="edu" data-reveal aria-label="Zertifikate, Ausbildung und Sprachen">
+        <h3>Zertifikate</h3>
+        <ul>
+          <li><b>Manager für KI-Transformation und Toolintegration (IHK)</b><span>Agile Heroes, IHK Halle-Dessau · 2026</span></li>
+          <li><b>Automatisierung mit KI</b><span>LEEON Advanced Learning · 2026</span></li>
+          <li><b>Programmieren mit KI</b><span>LEEON Advanced Learning · 2026</span></li>
+          <li><b>Scrum Master</b><span>tomorrow first Certification Institute · 2026</span></li>
+        </ul>
+        <h3>Ausbildung</h3>
+        <ul>
+          <li><b>Bachelor of Arts, BWL</b><span>FH Südwestfalen · 2014</span></li>
+          <li><b>Betriebswirt (VWA)</b><span>VWA Halle (Saale) · 2013</span></li>
+        </ul>
+        <h3>Sprachen</h3>
+        <ul>
+          <li><span>Deutsch Muttersprache, Englisch verhandlungssicher, Französisch Grundkenntnisse</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Privat ================= -->
+<section class="section" id="privat">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="label">Privat</p>
+      <h2>Auf zwei und drei Rädern</h2>
+      <p class="lead">Privat sitze ich am liebsten auf dem Rad: sportlich auf langen Strecken und ehrenamtlich auf der Rikscha.</p>
+    </header>
+
+    <div class="private">
+      <article class="card pv-card" data-reveal>
+        <div class="pv-photo flush">
+          <img src="assets/privat-gravel.webp?v=2" alt="Michael Lehmann auf dem Gravelbike mit erhobener Faust" width="323" height="720" loading="lazy">
+        </div>
+        <div class="pv-body">
+          <p class="label">Sport</p>
+          <h3>Ultra Cycling auf Gravel</h3>
+          <p>Radsport gehört zu mir. Auf dem Gravelbike fahre ich 200 bis 300 km an einem Tag, nonstop. Dabei wachse ich gern über mich hinaus und lerne, mit meinen Grenzen umzugehen.</p>
+        </div>
+      </article>
+      <article class="card pv-card" data-reveal style="--d:.06s">
+        <div class="pv-photo">
+          <img src="assets/privat-rikscha.webp?v=2" alt="Michael Lehmann als Rikscha-Pilot an der Rikscha der Malteser, im Wagen ein Fahrgast" width="622" height="720" loading="lazy">
+        </div>
+        <div class="pv-body">
+          <p class="label">Ehrenamt</p>
+          <h3>Rikscha-Pilot bei den Maltesern</h3>
+          <p>In Halle fahre ich mobilitätseingeschränkte Menschen an Orte ihrer Wahl. Außerdem bin ich einmal pro Woche beim ADFC-Fahrradbus im Einsatz.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Kontakt ================= -->
+<section class="section" id="kontakt">
+  <div class="wrap">
+    <div class="card contact-panel" data-reveal>
+      <div>
+        <p class="label">Kontakt</p>
+        <h2>Schreiben Sie mir</h2>
+        <p class="lead">Ich suche eine Rolle, in der Vertrieb und KI zusammenkommen: KI im Unternehmen einführen und die Menschen dabei mitnehmen, oder KI-Lösungen an Unternehmen verkaufen. Am liebsten in Halle, Leipzig oder remote.</p>
+      </div>
+      <div class="contact-side">
+        <a class="btn btn-primary" href="#kontakt" data-mail><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>E-Mail schreiben</a>
+        <ul class="contact-list">
+          <li><span class="k">E-Mail</span><a href="#kontakt" data-mail><span class="addr">michaellehmann82 [at] googlemail.com</span></a></li>
+          <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/michaellehmannki" target="_blank" rel="noopener">linkedin.com/in/michaellehmannki</a></li>
+          <li><span class="k">GitHub</span><a href="https://github.com/mile1982" target="_blank" rel="noopener">github.com/mile1982</a></li>
+        </ul>
+        <p class="contact-note">Lebenslauf und Zeugnisse sende ich Ihnen gern auf Anfrage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Michael Lehmann</span>
+    <span>Gebaut mit Claude Code, ohne Tracking und Cookies · Stand 12/2026</span>
+    <span><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="#top">Nach oben</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement, win = window;
+  var reduce = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+
+  /* Scrollbar-Breite, damit der Hero-Text mit dem Raster fluchtet */
+  function setSbw() { root.style.setProperty('--sbw', (win.innerWidth - root.clientWidth) + 'px'); }
+  setSbw();
+
+  /* ---------- Hell und dunkel ---------- */
+  var themeBtn = $('#themeBtn'), meta = $('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f7f4ee' : '#161513');
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'Dunklen Modus einschalten' : 'Hellen Modus einschalten');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('ml-theme', next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  /* ---------- Einstieg im Hero ---------- */
+  function ready() { root.classList.add('ready'); }
+  if (reduce) ready(); else requestAnimationFrame(function () { requestAnimationFrame(ready); });
+
+  /* ---------- Dezentes Einblenden beim Scrollen ---------- */
+  var reveals = $$('[data-reveal]');
+  function showAll() { reveals.forEach(function (el) { el.classList.add('in'); }); }
+  if ('IntersectionObserver' in win && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else { showAll(); }
+  win.addEventListener('beforeprint', showAll);
+
+  /* ---------- Scroll: Menü-Linie und Zeitachse ---------- */
+  var nav = $('#nav'), tl = $('#timeline'), tlItems = $$('.tl-item'), ticking = false;
+  function update() {
+    ticking = false;
+    var y = win.scrollY || win.pageYOffset, vh = win.innerHeight;
+    nav.classList.toggle('scrolled', y > 8);
+    if (tl) {
+      var r = tl.getBoundingClientRect(), line = vh * 0.6;
+      var p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+      tl.style.setProperty('--p', p.toFixed(3));
+      tlItems.forEach(function (it) { it.classList.toggle('lit', it.getBoundingClientRect().top + 8 < line); });
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  win.addEventListener('scroll', onScroll, { passive: true });
+  win.addEventListener('resize', function () { setSbw(); onScroll(); });
+  update();
+
+  /* ---------- Aktiver Menüpunkt ---------- */
+  var links = $$('.menu a, .mobile-menu a');
+  function setActive(id) { links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); }); }
+  if ('IntersectionObserver' in win) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section[id]').forEach(function (s) { sio.observe(s); });
+  }
+
+  /* ---------- Mobiles Menü ---------- */
+  var burger = $('#burger'), mm = $('#mobileMenu');
+  function setMenu(open) {
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    d.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
+  $$('.mobile-menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) setMenu(false); });
+  win.addEventListener('resize', function () { if (win.innerWidth > 1020 && root.classList.contains('menu-open')) setMenu(false); });
+
+  /* ---------- E-Mail erst im Browser zusammensetzen (gegen Spam-Bots) ---------- */
+  var u = 'michaellehmann82', dom = 'googlemail.com', addr = u + '@' + dom;
+  $$('[data-mail]').forEach(function (a) {
+    a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('Kontakt über Ihr Portfolio');
+    var s = $('.addr', a); if (s) s.textContent = addr;
+  });
+
+  win.__mlReady = true;
+})();
+</script>
+</body>
+</html>
